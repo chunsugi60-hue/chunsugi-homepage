@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>시티프라디움3차 단지내공인중개사사무소 | 천안 불당동</title>
+<meta name="description" content="천안 불당 시티프라디움 3차 단지 안에 있는 공인중개사사무소. 매매·전세·월세 매물과 현장 사진, 승계 조건까지 직접 안내합니다.">
+<style>
+  :root{
+    --ink:#2E2E30;        /* 짙은 회색 글자 */
+    --ink-2:#6E6E73;      /* 보조 글자 */
+    --bg:#FFFFFF;
+    --bg-gray:#F6F5F3;    /* 연회색(따뜻한 톤) */
+    --bg-faint:#FBFAF8;   /* 아주 연한 배경 */
+    --wood:#9C6B3F;       /* 포인트: 나무색 */
+    --wood-dark:#7A5230;
+    --wood-light:#EFE4D6;
+    --line:#E6E2DC;
+    --radius:28px;
+    --wrap:1068px;
+    --gutter:max(22px, calc((100vw - var(--wrap)) / 2));
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","맑은 고딕",system-ui,sans-serif;
+       color:var(--ink);background:var(--bg);font-size:17px;line-height:1.47;letter-spacing:-.01em;
+       word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased}
+  img{display:block;max-width:100%}
+  a{color:inherit;text-decoration:none}
+  button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+  .wrap{width:min(var(--wrap),100% - 44px);margin-inline:auto}
+  .link{color:var(--wood);font-weight:500}
+  .link:hover{text-decoration:underline}
+  .link::after{content:" ›"}
+  .tag{font-size:12px;color:var(--wood);font-weight:600;letter-spacing:0}
+  .btn{display:inline-flex;align-items:center;justify-content:center;height:44px;padding:0 22px;border-radius:999px;
+       background:var(--wood);color:#fff;font-size:16px;font-weight:600;transition:background .2s}
+  .btn:hover{background:var(--wood-dark)}
+  .btn.ghost{background:transparent;color:var(--wood);box-shadow:inset 0 0 0 1.5px var(--wood)}
+  .btn.ghost:hover{background:var(--wood-light)}
+  section{padding:144px 0}
+  .gray{background:var(--bg-gray)}
+  .h2{font-size:clamp(30px,4.5vw,48px);line-height:1.18;font-weight:700;letter-spacing:-.02em;margin-bottom:48px}
+  .h2 .soft{color:var(--ink-2)}
+  .h2 .wood{color:var(--wood)}
+
+  /* 등장 효과 */
+  .reveal{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s ease}
+  .reveal.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+
+  /* 0. 상단 메뉴 */
+  .gnb{position:sticky;top:0;z-index:50;height:52px;background:rgba(251,250,248,.86);
+       backdrop-filter:saturate(180%) blur(18px);-webkit-backdrop-filter:saturate(180%) blur(18px);border-bottom:1px solid rgba(0,0,0,.06)}
+  .gnb .wrap{height:100%;display:flex;align-items:center;gap:28px}
+  .logo{display:flex;align-items:center;gap:9px;font-weight:700;font-size:15px;white-space:nowrap}
+  .logo svg{width:28px;height:28px;flex:none}
+  .logo small{display:block;font-size:10.5px;font-weight:500;color:var(--ink-2);margin-top:1px;letter-spacing:0}
+  .logo span{line-height:1.1}
+  .gnb nav{flex:1;display:flex;justify-content:center;gap:clamp(12px,1.5vw,22px)}
+  .gnb nav a{font-size:13.5px;color:var(--ink);opacity:.85;white-space:nowrap}
+  /* 준비 중 안내 */
+  .toast{position:fixed;left:50%;bottom:32px;transform:translate(-50%,20px);z-index:120;background:rgba(46,46,48,.92);color:#fff;
+         font-size:14px;padding:11px 20px;border-radius:999px;opacity:0;pointer-events:none;transition:.3s}
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+  .gnb nav a:hover{opacity:1;color:var(--wood)}
+  .gnb .call{font-size:13px;font-weight:600;height:32px;padding:0 14px;border-radius:999px;background:var(--wood);color:#fff;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+  .menu-btn{display:none;width:36px;height:36px;margin-left:auto;align-items:center;justify-content:center}
+  .menu-btn i{display:block;width:18px;height:1.5px;background:var(--ink);position:relative;transition:.3s}
+  .menu-btn i::before,.menu-btn i::after{content:"";position:absolute;left:0;width:18px;height:1.5px;background:var(--ink);transition:.3s}
+  .menu-btn i::before{top:-6px}.menu-btn i::after{top:6px}
+  .gnb.open .menu-btn i{background:transparent}
+  .gnb.open .menu-btn i::before{top:0;transform:rotate(45deg)}
+  .gnb.open .menu-btn i::after{top:0;transform:rotate(-45deg)}
+
+  /* 1. 페이지 제목 + 바로가기 */
+  .intro{padding:60px 0 56px}
+  .intro .eyebrow{font-size:clamp(15px,2vw,19px);color:var(--ink-2);font-weight:500;margin-bottom:6px}
+  .intro h1{font-size:clamp(44px,8vw,80px);line-height:1.12;font-weight:700;letter-spacing:-.035em}
+  .intro h1 em{font-style:normal;color:var(--wood)}
+  .intro .lead{margin-top:16px;font-size:clamp(19px,2.4vw,24px);line-height:1.35;color:var(--ink-2);font-weight:500;max-width:620px}
+  .quick{display:flex;gap:8px;margin-top:44px;flex-wrap:wrap}
+  .quick a{width:112px;display:flex;flex-direction:column;align-items:center;gap:8px;padding:6px 0;border-radius:18px;transition:background .2s}
+  .quick a:hover{background:var(--bg-gray)}
+  .quick .ico{width:64px;height:64px;border-radius:18px;background:var(--wood-light);display:grid;place-items:center}
+  .quick .ico svg{width:34px;height:34px;stroke:var(--wood-dark);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+  .quick b{font-size:14px;font-weight:600;line-height:22px}
+  .quick .new{font-size:12px;color:var(--wood);margin-top:-8px;line-height:1}
+
+  /* 2. 대표 배너 */
+  .hero{padding:0 0 144px;background:linear-gradient(var(--bg) 0 60px,var(--bg-gray) 60px)}
+  .hero-card{background:#fff;border-radius:18px;display:grid;grid-template-columns:1fr 1fr;min-height:480px;overflow:hidden;box-shadow:0 2px 24px rgba(60,40,20,.06)}
+  .hero-text{padding:60px 80px 60px;display:flex;flex-direction:column;justify-content:center;gap:10px}
+  .hero-text h2{font-size:clamp(30px,3.6vw,40px);line-height:1.12;font-weight:700;letter-spacing:-.02em}
+  .hero-text .one{font-size:clamp(18px,1.8vw,21px);line-height:1.3;color:var(--ink-2)}
+  .hero-text .price{font-size:clamp(34px,4vw,44px);font-weight:700;color:var(--wood);letter-spacing:-.02em;margin-top:8px}
+  .hero-text .price small{font-size:17px;color:var(--ink);font-weight:600;margin-right:8px;vertical-align:middle}
+  .hero-text ul{list-style:none;font-size:14px;color:var(--ink-2);line-height:1.7;margin-bottom:12px}
+  .hero-text ul li::before{content:"·";margin-right:6px;color:var(--wood)}
+  .hero-text .row{display:flex;gap:10px;flex-wrap:wrap}
+  .hero-img{position:relative;background:#ddd}
+  .hero-img img{width:100%;height:100%;object-fit:cover;object-position:center 40%}
+  .hero-img .badge{position:absolute;left:20px;bottom:20px;background:rgba(255,255,255,.92);border-radius:999px;font-size:13px;font-weight:600;padding:7px 14px}
+
+  /* 슬라이드 공통 */
+  .slider{position:relative}
+  .track{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;
+         padding:8px var(--gutter) 30px;margin:0;scroll-padding-inline:var(--gutter)}
+  .track::-webkit-scrollbar{display:none}
+  .track > *{scroll-snap-align:start;flex:none}
+  .arrows{display:flex;justify-content:flex-end;gap:14px;padding-right:var(--gutter);margin-top:6px}
+  .arrows button{width:36px;height:36px;border-radius:50%;background:rgba(210,205,198,.55);display:grid;place-items:center;transition:.2s}
+  .arrows button:hover{background:rgba(190,183,174,.8)}
+  .arrows button:disabled{opacity:.35;cursor:default}
+  .arrows svg{width:16px;height:16px;stroke:var(--ink);stroke-width:2.2;fill:none}
+
+  /* 3. 매물 카드 */
+  .listing{width:372px;height:498px;background:#fff;border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;
+           box-shadow:0 2px 14px rgba(60,40,20,.05);transition:transform .35s ease,box-shadow .35s ease;text-align:left}
+  .listing:hover{transform:scale(1.012);box-shadow:0 10px 30px rgba(60,40,20,.12)}
+  .listing .pic{height:284px;position:relative;overflow:hidden;background:var(--wood-light)}
+  .listing .pic img{width:100%;height:100%;object-fit:cover}
+  .listing .pic .split{display:grid;grid-template-columns:1fr 1fr;height:100%;gap:2px}
+  .listing .state{position:absolute;top:16px;left:16px;font-size:12px;font-weight:700;background:var(--wood);color:#fff;border-radius:999px;padding:5px 11px}
+  .listing .state.alt{background:#fff;color:var(--wood)}
+  .listing .body{padding:22px 26px 24px;display:flex;flex-direction:column;flex:1}
+  .listing .t{font-size:17px;font-weight:700;line-height:1.3}
+  .listing .d{font-size:14px;color:var(--ink-2);margin-top:6px;line-height:1.55}
+  .listing .p{margin-top:auto;display:flex;align-items:baseline;justify-content:space-between}
+  .listing .p strong{font-size:26px;font-weight:700;color:var(--wood);letter-spacing:-.02em}
+  .listing .p span{font-size:13px;color:var(--ink-2)}
+  .listing.text .pic{display:flex;flex-direction:column;justify-content:flex-end;padding:26px;
+           background:linear-gradient(160deg,#F3EADF 0%,#E4D2BD 100%)}
+  .listing.text .pic .big{font-size:56px;font-weight:700;color:var(--wood-dark);letter-spacing:-.03em;line-height:1}
+  .listing.text .pic .sm{font-size:15px;color:var(--wood-dark);opacity:.8;margin-top:6px}
+  .listing.text .pic svg{position:absolute;right:22px;top:22px;width:90px;height:90px;opacity:.35}
+
+  /* 4. 단지 장점(세로 긴 카드) */
+  .feat{width:372px;height:614px;border-radius:var(--radius);overflow:hidden;position:relative;background:var(--bg-gray);
+        display:flex;flex-direction:column;text-align:left;transition:transform .35s ease}
+  .feat:hover{transform:scale(1.012)}
+  .feat .cap{padding:32px 30px 0;position:relative;z-index:2}
+  .feat .cap .tag{display:block;margin-bottom:6px}
+  .feat .cap h3{font-size:clamp(22px,2.4vw,26px);line-height:1.25;font-weight:700;letter-spacing:-.02em}
+  .feat .ph{flex:1;margin-top:26px;position:relative;overflow:hidden}
+  .feat .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .feat .plus{position:absolute;right:20px;bottom:20px;width:36px;height:36px;border-radius:50%;background:rgba(46,46,48,.75);color:#fff;
+              display:grid;place-items:center;font-size:22px;line-height:1;z-index:3}
+  .feat.illu .ph{display:grid;place-items:center}
+  .feat.illu .ph svg{width:70%;height:auto}
+
+  /* 5. 보조 카드 */
+  .duo{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .duo article{background:var(--bg-gray);border-radius:var(--radius);padding:44px 44px 40px;min-height:279px;display:flex;flex-direction:column}
+  .duo h3{font-size:clamp(23px,2.6vw,28px);line-height:1.25;font-weight:700;letter-spacing:-.02em}
+  .duo p{color:var(--ink-2);margin-top:12px;font-size:16px}
+  .duo .links{margin-top:auto;padding-top:24px;display:flex;flex-direction:column;gap:6px}
+
+  /* 6. 전체 목록 */
+  .index{padding:112px 0;background:var(--bg-faint)}
+  .index .h2{margin-bottom:40px}
+  .cols{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:40px}
+  .cols h4{font-size:14px;color:var(--ink-2);font-weight:500;margin-bottom:14px}
+  .cols ul{list-style:none;display:flex;flex-direction:column;gap:8px}
+  .cols .big a{font-size:clamp(22px,2.6vw,28px);font-weight:700;line-height:1.3;letter-spacing:-.02em}
+  .cols .big a:hover{color:var(--wood)}
+  .cols li a{font-size:16px}
+  .cols li a:hover{color:var(--wood);text-decoration:underline}
+
+  /* 7. 푸터 */
+  footer{background:var(--bg-gray);color:var(--ink-2);font-size:12px;line-height:1.6;padding:28px 0 32px}
+  footer .notes{border-bottom:1px solid var(--line);padding-bottom:18px}
+  footer .notes ol{padding-left:16px;display:flex;flex-direction:column;gap:6px}
+  footer .crumb{display:flex;align-items:center;gap:8px;padding:14px 0;border-bottom:1px solid var(--line);color:var(--ink)}
+  footer .crumb svg{width:16px;height:16px}
+  footer .map{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;padding:22px 0;border-bottom:1px solid var(--line)}
+  footer .map h5{font-size:12px;color:var(--ink);font-weight:600;margin-bottom:8px}
+  footer .map ul{list-style:none;display:flex;flex-direction:column;gap:6px}
+  footer .map a:hover{text-decoration:underline;color:var(--ink)}
+  footer .contact{padding:14px 0;border-bottom:1px solid var(--line)}
+  footer .contact a{color:var(--wood)}
+  footer .legal{padding-top:14px;display:grid;gap:4px}
+  footer .legal b{color:var(--ink);font-weight:600}
+  footer .acc{display:none}
+
+  /* 모달 */
+  .modal{position:fixed;inset:0;z-index:100;background:rgba(20,18,16,.6);display:none;align-items:flex-start;justify-content:center;
+         overflow-y:auto;padding:48px 16px}
+  .modal.show{display:flex;animation:fade .25s ease}
+  @keyframes fade{from{opacity:0}to{opacity:1}}
+  .modal .box{background:#fff;border-radius:var(--radius);width:min(820px,100%);overflow:hidden;position:relative}
+  .modal .close{position:absolute;top:16px;right:16px;width:36px;height:36px;border-radius:50%;background:rgba(46,46,48,.8);color:#fff;font-size:20px;z-index:2}
+  .modal .inner{padding:48px 56px 52px}
+  .modal .inner h3{font-size:clamp(26px,3.4vw,36px);font-weight:700;letter-spacing:-.02em;line-height:1.2;margin:4px 0 14px}
+  .modal .inner p{color:var(--ink-2);font-size:17px;line-height:1.65}
+  .modal .poster{background:var(--bg-gray);padding:24px;display:flex;justify-content:center}
+  .modal .poster img{max-height:78vh;width:auto;border-radius:12px;box-shadow:0 6px 24px rgba(0,0,0,.12)}
+  .modal .ph img{width:100%;max-height:520px;object-fit:cover}
+  .modal .acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+  .spec{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;margin-top:18px;font-size:15px}
+  .spec dt{color:var(--ink-2)}
+  .spec dd{font-weight:500}
+
+  /* 휴대폰 하단 고정 상담바 */
+  .mbar{display:none}
+
+  /* ===== 반응형 ===== */
+  @media (max-width:1068px){
+    .hero-text{padding:48px 48px}
+  }
+  /* 메뉴가 11개라 1180px 이하에서는 ☰ 메뉴로 접기 */
+  @media (max-width:1180px){
+    .gnb nav{position:fixed;top:52px;left:0;right:0;background:rgba(251,250,248,.98);flex-direction:column;gap:0;
+             padding:8px 22px 24px;transform:translateY(-8px);opacity:0;pointer-events:none;transition:.25s;border-bottom:1px solid var(--line);
+             max-height:calc(100dvh - 52px);overflow-y:auto}
+    .gnb.open nav{opacity:1;transform:none;pointer-events:auto}
+    .gnb nav a{font-size:19px;font-weight:600;padding:10px 0;opacity:1}
+    .gnb .call{margin-left:auto}
+    .menu-btn{display:flex;margin-left:0}
+  }
+  @media (max-width:833px){
+    section{padding:96px 0}
+    .gnb .call{display:none}
+    .menu-btn{margin-left:auto}
+    .hero-card{grid-template-columns:1fr}
+    .hero-img{order:-1;aspect-ratio:4/3}
+    .hero-text{padding:36px 30px 40px}
+    .duo{grid-template-columns:1fr}
+    .cols{grid-template-columns:1fr 1fr}
+    .cols > div:first-child{grid-column:1/-1}
+    footer .map{grid-template-columns:1fr 1fr}
+  }
+  @media (max-width:600px){
+    body{font-size:16px}
+    section{padding:72px 0}
+    .h2{margin-bottom:32px}
+    .intro{padding:36px 0 40px}
+    .quick{gap:4px;justify-content:space-between}
+    .quick a{width:auto;flex:1}
+    .quick .ico{width:56px;height:56px}
+    .hero{padding-bottom:72px;background:linear-gradient(var(--bg) 0 40px,var(--bg-gray) 40px)}
+    .track{gap:14px}
+    .listing{width:82vw;max-width:340px;height:auto}
+    .listing .pic{height:auto;aspect-ratio:372/284}
+    .listing .body{min-height:190px}
+    .feat{width:78vw;max-width:330px;height:520px}
+    .duo article{padding:32px 28px}
+    .index{padding:72px 0}
+    .cols{grid-template-columns:1fr;gap:32px}
+    footer .map{display:none}
+    footer .acc{display:block;border-bottom:1px solid var(--line)}
+    footer .acc details{border-top:1px solid var(--line)}
+    footer .acc details:first-child{border-top:0}
+    footer .acc summary{list-style:none;padding:12px 0;color:var(--ink);font-size:13px;display:flex;justify-content:space-between;cursor:pointer}
+    footer .acc summary::after{content:"+";font-size:16px;line-height:1}
+    footer .acc details[open] summary::after{content:"−"}
+    footer .acc ul{list-style:none;padding:0 0 12px 12px;display:flex;flex-direction:column;gap:8px}
+    .modal{padding:0;align-items:flex-end}
+    .modal .box{border-radius:22px 22px 0 0}
+    .modal .inner{padding:32px 24px 40px}
+    .mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:60;gap:8px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));
+          background:rgba(255,255,255,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line)}
+    .mbar a{flex:1;height:46px;font-size:15px}
+    footer{padding-bottom:96px}
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ 0. 상단 메뉴 ============ -->
+<header class="gnb" id="gnb">
+  <div class="wrap">
+    <a href="#top" class="logo" aria-label="시티3차 단지내부동산 처음으로">
+      <!-- 로고: 나무 지붕 + 창 세 개(3차) -->
+      <svg viewBox="0 0 32 32" aria-hidden="true">
+        <rect width="32" height="32" rx="9" fill="#9C6B3F"/>
+        <path d="M7 15.5 16 8l9 7.5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="10" y="16.5" width="3" height="7" rx="1" fill="#fff"/>
+        <rect x="14.5" y="14.5" width="3" height="9" rx="1" fill="#fff"/>
+        <rect x="19" y="16.5" width="3" height="7" rx="1" fill="#fff"/>
+      </svg>
+      <span>시티3차 단지내부동산<small>천안 불당 · 시티프라디움 3차</small></span>
+    </a>
+    <nav id="nav">
+      <a href="#listings">매물관리</a>
+      <a href="#complex">단지정보</a>
+      <a href="#blog" data-soon>블로그</a>
+      <a href="#price" data-soon>시세분석</a>
+      <a href="#presale" data-soon>분양정보</a>
+      <a href="#onestop" data-soon>원스톱서비스</a>
+      <a href="#customer" data-soon>고객정보</a>
+      <a href="#visit">상담문의</a>
+      <a href="#calendar" data-soon>캘린더</a>
+      <a href="#all">전체 목록</a>
+      <a href="#visit">오시는 길</a>
+    </nav>
+    <a class="call" href="tel:01055068343">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>
+      전화 상담
+    </a>
+    <button class="menu-btn" id="menuBtn" aria-label="메뉴 열기" aria-expanded="false"><i></i></button>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- ============ 1. 페이지 제목 + 바로가기 ============ -->
+<div class="intro">
+  <div class="wrap reveal">
+    <p class="eyebrow">천안 불당동 · 단지 안에서 바로 만나는</p>
+    <h1>시티프라디움 <em>3차</em></h1>
+    <p class="lead">우리 단지 매물은 우리 단지 사무소가 가장 잘 압니다. 동·층·향부터 승계 조건까지, 직접 보고 정리해 드립니다.</p>
+    <div class="quick">
+      <a href="#listings" data-filter="매매">
+        <span class="ico"><svg viewBox="0 0 24 24"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg></span>
+        <b>매매</b><span class="new">New</span>
+      </a>
+      <a href="#listings">
+        <span class="ico"><svg viewBox="0 0 24 24"><circle cx="8" cy="12" r="3.5"/><path d="M11.5 12H21m-3 0v3m-3-3v2"/></svg></span>
+        <b>전세</b>
+      </a>
+      <a href="#listings">
+        <span class="ico"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4m6-4v4"/></svg></span>
+        <b>월세</b>
+      </a>
+      <a href="#visit">
+        <span class="ico"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 10h8M8 13h5"/></svg></span>
+        <b>상담 예약</b>
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 2. 대표 매물 배너 ============ -->
+<section class="hero" aria-label="이번 주 추천 매물">
+  <div class="wrap">
+    <div class="hero-card reveal">
+      <div class="hero-text">
+        <span class="tag">이번 주 추천 매물</span>
+        <h2>307동 31층<br>탕정까지 열린 고층</h2>
+        <p class="one">남서향 고층에서 바라보는 공원과 신도시 풍경.</p>
+        <p class="price"><small>매매</small>3억 5,000만</p>
+        <ul>
+          <li>남서향 · 맞통풍 구조 · 세대별 창고</li>
+          <li>전세 2억 6,000만 승계 · 2027년 2월 입주</li>
+        </ul>
+        <div class="row">
+          <a class="btn" href="tel:01055068343">상담 신청</a>
+          <button class="btn ghost" data-open="l3103">자세히 보기</button>
+        </div>
+      </div>
+      <div class="hero-img">
+        <img src="images/view-3103.jpg" alt="307동 31층 거실에서 본 남서쪽 공원과 신도시 전망" loading="eager">
+        <span class="badge">307동 31층 실제 조망</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 3. 매물 카드 슬라이드 ============ -->
+<section class="gray" id="listings" style="padding-top:0">
+  <div class="wrap">
+    <h2 class="h2 reveal">지금 나와 있는 매물.<br><span class="soft">직접 찍은 사진 그대로 보여드립니다.</span></h2>
+  </div>
+  <div class="slider reveal" data-slider>
+    <div class="track">
+      <button class="listing" data-open="l3103">
+        <div class="pic"><div class="split"><img src="images/view-3103.jpg" alt="307동 31층 조망" loading="lazy"><img src="images/room-3103.jpg" alt="307동 31층 주방" loading="lazy"></div><span class="state">NEW</span></div>
+        <div class="body"><p class="t">307동 31층 · 남서향</p><p class="d">탕정 신도시 뷰 · 전세 2.6억 승계<br>2027년 2월 입주</p>
+        <p class="p"><strong>3억 5,000</strong><span>매매</span></p></div>
+      </button>
+      <button class="listing" data-open="l1801">
+        <div class="pic"><div class="split"><img src="images/view-1801.jpg" alt="307동 18층 조망" loading="lazy"><img src="images/room-1801.jpg" alt="307동 18층 주방" loading="lazy"></div><span class="state alt">즉시 협의</span></div>
+        <div class="body"><p class="t">307동 18층 · 남서향</p><p class="d">공원 파노라마 조망 · 집주인 거주<br>입주일 협의 가능</p>
+        <p class="p"><strong>3억 7,000</strong><span>매매</span></p></div>
+      </button>
+      <button class="listing" data-open="l1205">
+        <div class="pic"><div class="split"><img src="images/view-1205.jpg" alt="307동 12층 조망" loading="lazy"><img src="images/room-1205.jpg" alt="307동 12층 주방" loading="lazy"></div></div>
+        <div class="body"><p class="t">307동 12층 · 남서향</p><p class="d">공원 너머 탕정 뷰 · 전세 2.4억 승계<br>2027년 10월 입주</p>
+        <p class="p"><strong>3억 4,000</strong><span>매매</span></p></div>
+      </button>
+      <button class="listing" data-open="l901">
+        <div class="pic"><div class="split"><img src="images/view-901.jpg" alt="307동 9층 조망" loading="lazy"><img src="images/room-901.jpg" alt="307동 9층 주방" loading="lazy"></div><span class="state">갭투자</span></div>
+        <div class="body"><p class="t">307동 9층 · 남서향</p><p class="d">공원 조망 · 전세 2.4억 승계<br>입주일 협의</p>
+        <p class="p"><strong>3억 3,000</strong><span>매매</span></p></div>
+      </button>
+      <button class="listing text" data-open="l306">
+        <div class="pic"><svg viewBox="0 0 24 24" fill="none" stroke="#7A5230" stroke-width="1.2"><path d="M12 3v18M7 8l5-5 5 5M6 13l6-5 6 5M5 18l7-5 7 5"/></svg><span class="state">급매</span><span class="big">306동</span><span class="sm">39층 · 공원뷰</span></div>
+        <div class="body"><p class="t">306동 39층 · 남서향</p><p class="d">전용 84.94㎡ · 공원 조망 고층<br>시세보다 낮춘 급매</p>
+        <p class="p"><strong>3억 3,000</strong><span>매매</span></p></div>
+      </button>
+      <button class="listing text" data-open="l301">
+        <div class="pic"><svg viewBox="0 0 24 24" fill="none" stroke="#7A5230" stroke-width="1.2"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg><span class="state alt">갭투자</span><span class="big">301동</span><span class="sm">38층 · 남향</span></div>
+        <div class="body"><p class="t">301동 38층 · 남향</p><p class="d">전용 84.99㎡ · 하루 종일 볕 드는 남향<br>전세 끼고 매수 추천</p>
+        <p class="p"><strong>2억 9,000</strong><span>매매</span></p></div>
+      </button>
+      <button class="listing text" data-open="l302">
+        <div class="pic"><svg viewBox="0 0 24 24" fill="none" stroke="#7A5230" stroke-width="1.2"><rect x="5" y="3" width="14" height="18" rx="1.5"/><path d="M9 7h2M13 7h2M9 11h2M13 11h2M9 15h2M13 15h2"/></svg><span class="state alt">갭투자</span><span class="big">302동</span><span class="sm">13층 · 35층 2세대</span></div>
+        <div class="body"><p class="t">302동 13층 / 35층</p><p class="d">전용 84.99㎡ · 전세 2.3억 승계 가능<br>35층은 남동향</p>
+        <p class="p"><strong>2억 7,000</strong><span>매매</span></p></div>
+      </button>
+      <button class="listing text" data-open="l402">
+        <div class="pic"><svg viewBox="0 0 24 24" fill="none" stroke="#7A5230" stroke-width="1.2"><path d="m3 19 6-9 4 5 3-4 5 8z"/></svg><span class="state">급매</span><span class="big">4차</span><span class="sm">402동 46층 · 산뷰</span></div>
+        <div class="body"><p class="t">시티프라디움 4차 402동 46층</p><p class="d">전용 84.99㎡ · 25.71평 · 산 조망<br>바로 옆 단지도 함께 안내합니다</p>
+        <p class="p"><strong>2억 7,000</strong><span>매매</span></p></div>
+      </button>
+    </div>
+    <div class="arrows"><button data-prev aria-label="이전 매물"><svg viewBox="0 0 16 16"><path d="M10 3 5 8l5 5"/></svg></button><button data-next aria-label="다음 매물"><svg viewBox="0 0 16 16"><path d="m6 3 5 5-5 5"/></svg></button></div>
+  </div>
+</section>
+
+<!-- ============ 4. 단지 장점 카드 슬라이드 ============ -->
+<section id="complex">
+  <div class="wrap">
+    <h2 class="h2 reveal">살아보면 더 좋은 <span class="wood">시티프라디움 3차.</span></h2>
+  </div>
+  <div class="slider reveal" data-slider>
+    <div class="track">
+      <button class="feat" data-open="f1">
+        <div class="cap"><span class="tag">조망</span><h3>창밖이 공원인 집.<br>앞이 막히지 않아요.</h3></div>
+        <div class="ph"><img src="images/view-1205.jpg" alt="공원 쪽으로 열린 조망" loading="lazy"></div><span class="plus">+</span>
+      </button>
+      <button class="feat" data-open="f2">
+        <div class="cap"><span class="tag">고층 전망</span><h3>멀리 탕정 신도시와<br>산 능선까지.</h3></div>
+        <div class="ph"><img src="images/view-3103.jpg" alt="고층에서 본 신도시와 산 능선" loading="lazy"></div><span class="plus">+</span>
+      </button>
+      <button class="feat" data-open="f3">
+        <div class="cap"><span class="tag">구조</span><h3>앞뒤로 바람이 통하는<br>맞통풍 설계.</h3></div>
+        <div class="ph"><img src="images/room-1801.jpg" alt="밝은 주방과 수납장" loading="lazy"></div><span class="plus">+</span>
+      </button>
+      <button class="feat" data-open="f4">
+        <div class="cap"><span class="tag">수납</span><h3>세대별 창고로<br>집 안이 넉넉하게.</h3></div>
+        <div class="ph"><img src="images/room-1205.jpg" alt="수납공간이 많은 주방" loading="lazy"></div><span class="plus">+</span>
+      </button>
+      <button class="feat illu" data-open="f5">
+        <div class="cap"><span class="tag">교통</span><h3>천안아산역까지<br>걸어서 7분.</h3></div>
+        <div class="ph"><svg viewBox="0 0 200 200" fill="none" stroke="#9C6B3F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="50" y="40" width="100" height="110" rx="22"/><path d="M50 100h100M75 125h.1M125 125h.1"/><rect x="66" y="56" width="68" height="30" rx="6"/><path d="m70 150-14 22M130 150l14 22M30 180h140"/></svg></div><span class="plus">+</span>
+      </button>
+      <button class="feat illu" data-open="f6">
+        <div class="cap"><span class="tag">생활권</span><h3>3·4차 합쳐<br>4,050세대 생활권.</h3></div>
+        <div class="ph"><svg viewBox="0 0 200 200" fill="none" stroke="#9C6B3F" stroke-width="3" stroke-linejoin="round"><rect x="24" y="70" width="40" height="100" rx="4"/><rect x="80" y="30" width="40" height="140" rx="4"/><rect x="136" y="60" width="40" height="110" rx="4"/><path d="M34 90h20M34 110h20M34 130h20M90 50h20M90 70h20M90 90h20M90 110h20M90 130h20M146 80h20M146 100h20M146 120h20M146 140h20M14 170h172"/></svg></div><span class="plus">+</span>
+      </button>
+    </div>
+    <div class="arrows"><button data-prev aria-label="이전"><svg viewBox="0 0 16 16"><path d="M10 3 5 8l5 5"/></svg></button><button data-next aria-label="다음"><svg viewBox="0 0 16 16"><path d="m6 3 5 5-5 5"/></svg></button></div>
+  </div>
+</section>
+
+<!-- ============ 5. 보조 카드 2개 ============ -->
+<section id="guide" style="padding-top:0">
+  <div class="wrap">
+    <h2 class="h2 reveal">계약 전에 알아두면 좋은 것.</h2>
+    <div class="duo">
+      <article class="reveal">
+        <h3>전세 끼고 사는 법,<br>갭투자 승계 안내</h3>
+        <p>현재 세입자의 보증금·만기일·갱신 여부를 확인해 실제로 필요한 금액부터 계산해 드립니다.</p>
+        <div class="links">
+          <a class="link" href="#listings">승계 가능한 매물 보기</a>
+          <a class="link" href="tel:01055068343">필요 자금 상담하기</a>
+        </div>
+      </article>
+      <article class="reveal">
+        <h3>내 집을 내놓고 싶다면,<br>매도·임대 의뢰</h3>
+        <p>같은 단지 거래 흐름을 보고 가격을 제안하고, 조망과 집 상태를 직접 촬영해 광고합니다.</p>
+        <div class="links">
+          <a class="link" href="tel:01055068343">매물 접수 전화하기</a>
+          <a class="link" href="sms:01055068343">문자로 동·호수 남기기</a>
+          <a class="link" href="#visit">사무소 방문하기</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 6. 전체 목록 ============ -->
+<div class="index" id="all">
+  <div class="wrap">
+    <h2 class="h2 reveal">한눈에 보기</h2>
+    <div class="cols reveal">
+      <div>
+        <h4>매물 찾기</h4>
+        <ul class="big">
+          <li><a href="#listings">매매</a></li>
+          <li><a href="#listings">전세</a></li>
+          <li><a href="#listings">월세</a></li>
+          <li><a href="#listings">급매·갭투자</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>동별 매물</h4>
+        <ul>
+          <li><a href="#listings">301동</a></li>
+          <li><a href="#listings">302동</a></li>
+          <li><a href="#listings">306동</a></li>
+          <li><a href="#listings">307동</a></li>
+          <li><a href="#listings">4차 402동</a></li>
+        </ul>
+      </div>
+      <div id="visit">
+        <h4>상담·방문</h4>
+        <ul>
+          <li><a href="tel:01055068343">대표 010-5506-8343</a></li>
+          <li><a href="tel:01022619173">상담 010-2261-9173</a></li>
+          <li><a href="tel:0416227900">사무소 041-622-7900</a></li>
+          <li><a href="https://map.naver.com/p/search/%EC%B2%9C%EC%95%88%EC%8B%9C%20%EC%84%9C%EB%B6%81%EA%B5%AC%20%EA%B3%B5%EC%9B%90%EB%A1%9C%20176" target="_blank" rel="noopener">지도에서 위치 보기</a></li>
+          <li><a href="#guide">계약 절차 안내</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+</main>
+
+<!-- ============ 7. 하단 안내 ============ -->
+<footer>
+  <div class="wrap">
+    <div class="notes">
+      <ol>
+        <li>매물 가격과 조건은 2026년 12월 기준이며, 거래 상황에 따라 바뀌거나 이미 계약되었을 수 있습니다. 방문 전 전화로 확인해 주세요.</li>
+        <li>사진은 해당 세대 또는 같은 라인에서 직접 촬영한 것으로, 계절·날씨에 따라 실제와 다르게 보일 수 있습니다.</li>
+        <li>전세 승계 금액과 입주 시기는 현 세입자와의 계약 내용에 따라 달라질 수 있습니다.</li>
+      </ol>
+    </div>
+    <div class="crumb">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#9C6B3F"/><path d="M7 15.5 16 8l9 7.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg>
+      <span>›</span><span>시티프라디움 3차 매물</span>
+    </div>
+    <div class="map">
+      <div><h5>매물</h5><ul><li><a href="#listings">매매</a></li><li><a href="#listings">전세</a></li><li><a href="#listings">월세</a></li><li><a href="#listings">급매</a></li></ul></div>
+      <div><h5>우리 단지</h5><ul><li><a href="#complex">조망</a></li><li><a href="#complex">구조·수납</a></li><li><a href="#complex">교통</a></li><li><a href="#complex">생활권</a></li></ul></div>
+      <div><h5>계약 안내</h5><ul><li><a href="#guide">갭투자 승계</a></li><li><a href="#guide">매도·임대 의뢰</a></li></ul></div>
+      <div><h5>사무소</h5><ul><li><a href="#visit">오시는 길</a></li><li><a href="tel:01055068343">전화 상담</a></li><li><a href="sms:01055068343">문자 상담</a></li></ul></div>
+    </div>
+    <div class="acc">
+      <details><summary>매물</summary><ul><li><a href="#listings">매매</a></li><li><a href="#listings">전세</a></li><li><a href="#listings">월세</a></li><li><a href="#listings">급매</a></li></ul></details>
+      <details><summary>우리 단지</summary><ul><li><a href="#complex">조망</a></li><li><a href="#complex">구조·수납</a></li><li><a href="#complex">교통</a></li></ul></details>
+      <details><summary>계약 안내</summary><ul><li><a href="#guide">갭투자 승계</a></li><li><a href="#guide">매도·임대 의뢰</a></li></ul></details>
+      <details><summary>사무소</summary><ul><li><a href="#visit">오시는 길</a></li><li><a href="tel:01055068343">전화 상담</a></li></ul></details>
+    </div>
+    <p class="contact">매물 상담: <a href="tel:01055068343">010-5506-8343</a> · <a href="tel:01022619173">010-2261-9173</a> · 사무소 <a href="tel:0416227900">041-622-7900</a></p>
+    <div class="legal">
+      <p><b>천안불당시티프라디움3차단지내공인중개사사무소</b> · 대표 공인중개사 김천석</p>
+      <p>충청남도 천안시 서북구 공원로 176 (불당동, 시티프라디움 3차 단지 내)</p>
+      <p>중개사무소 등록번호: 44133-2021-05381 · 공제 가입: 한국공인중개사협회</p>
+      <p>Copyright © 2026 시티3차 단지내부동산. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<!-- 휴대폰 하단 상담바 -->
+<div class="mbar">
+  <a class="btn" href="tel:01055068343">전화 상담</a>
+  <a class="btn ghost" href="sms:01055068343">문자 남기기</a>
+</div>
+
+<!-- 상세 창 -->
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <div class="box">
+    <button class="close" id="mClose" aria-label="닫기">×</button>
+    <div id="mMedia"></div>
+    <div class="inner">
+      <span class="tag" id="mTag"></span>
+      <h3 id="mTitle"></h3>
+      <p id="mText"></p>
+      <dl class="spec" id="mSpec"></dl>
+      <div class="acts" id="mActs">
+        <a class="btn" href="tel:01055068343">전화로 문의</a>
+        <a class="btn ghost" href="sms:01055068343">문자로 문의</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ---- 상세 내용 데이터 ----
+const L = (id, tag, title, text, spec) => ({poster:`images/poster-${id}.jpg`, tag, title, text, spec});
+const DATA = {
+  l3103: L('3103','매매 · 3억 5,000만','307동 31층, 탕정 신도시가 보이는 고층',
+    '남서향 고층이라 오후 내내 햇빛이 들고, 공원 너머 신도시와 산 능선까지 시야가 열려 있습니다.',
+    [['동·층','307동 31층'],['방향','남서향'],['구조','맞통풍 · 세대별 창고'],['승계','전세 2억 6,000만'],['입주','2027년 2월']]),
+  l1801: L('1801','매매 · 3억 7,000만','307동 18층, 공원 파노라마 조망',
+    '집주인이 직접 살고 있어 관리 상태가 좋고, 입주 시기를 맞춰 조율할 수 있습니다.',
+    [['동·층','307동 18층'],['방향','남서향'],['구조','맞통풍 · 세대별 창고'],['현재','집주인 거주'],['입주','협의 가능']]),
+  l1205: L('1205','매매 · 3억 4,000만','307동 12층, 공원 넘어 탕정 뷰',
+    '중층이지만 앞이 공원이라 막힘이 없습니다. 전세를 끼고 사실 분께 알맞습니다.',
+    [['동·층','307동 12층'],['방향','남서향'],['구조','맞통풍 · 세대별 창고'],['승계','전세 2억 4,000만'],['입주','2027년 10월']]),
+  l901: L('901','매매 · 3억 3,000만','307동 9층, 공원 조망 갭투자 추천',
+    '307동 매물 중 가장 부담이 적은 가격입니다. 전세 승계로 초기 자금을 줄일 수 있습니다.',
+    [['동·층','307동 9층'],['방향','남서향'],['구조','맞통풍 · 세대별 창고'],['승계','전세 2억 4,000만'],['입주','협의']]),
+  l306: {tag:'매매 · 3억 3,000만 · 급매',title:'306동 39층, 공원뷰 고층 급매',text:'고층에서 공원이 내려다보이는 세대입니다. 가격을 조정한 급매라 빠르게 문의 주세요. 사진은 방문 시 직접 보여드립니다.',
+    spec:[['동·층','306동 39층'],['방향','남서향'],['전용면적','84.94㎡']]},
+  l301: {tag:'매매 · 2억 9,000만',title:'301동 38층, 하루 종일 밝은 남향',text:'남향 고층으로 채광이 좋습니다. 전세를 끼고 매수하시는 분께 추천드립니다.',
+    spec:[['동·층','301동 38층'],['방향','남향'],['전용면적','84.99㎡']]},
+  l302: {tag:'매매 · 2억 7,000만',title:'302동 13층 · 35층 두 세대',text:'같은 가격대의 두 세대가 있습니다. 13층은 전세 2억 3,000만 승계 가능, 35층은 남동향 고층입니다.',
+    spec:[['동·층','302동 13층 / 35층'],['방향','35층 남동향'],['전용면적','84.99㎡'],['승계','13층 전세 2억 3,000만']]},
+  l402: {tag:'매매 · 2억 7,000만 · 급매',title:'시티프라디움 4차 402동 46층',text:'바로 옆 4차 단지의 최고층대 산 조망 세대입니다. 3·4차 매물을 함께 비교해 드립니다.',
+    spec:[['동·층','402동 46층'],['평형','25.71평'],['전용면적','84.99㎡']]},
+  f1:{img:'images/view-1205.jpg',tag:'조망',title:'창밖이 공원인 집',text:'307동 남서향 라인은 앞쪽이 공원과 숲이라 건물에 가로막히지 않습니다. 저층에서도 초록이 보이고, 층이 올라갈수록 멀리까지 열립니다.'},
+  f2:{img:'images/view-3103.jpg',tag:'고층 전망',title:'멀리 탕정 신도시와 산 능선까지',text:'20층 이상 고층에서는 공원 너머 탕정 신도시와 산 능선이 한눈에 들어옵니다. 해 질 녘 풍경이 특히 좋습니다.'},
+  f3:{img:'images/room-1801.jpg',tag:'구조',title:'앞뒤로 바람이 통하는 맞통풍',text:'거실과 주방 쪽 창이 마주 보도록 배치되어 창문만 열어도 환기가 잘 됩니다. 여름 냉방비 부담도 덜합니다.'},
+  f4:{img:'images/room-1205.jpg',tag:'수납',title:'세대별 창고로 넉넉하게',text:'집 안 수납장 외에 세대마다 별도 창고가 있어 계절 용품, 캠핑 장비를 보관하기 좋습니다.'},
+  f5:{tag:'교통',title:'천안아산역까지 걸어서 7분',text:'KTX·SRT가 서는 천안아산역이 도보권입니다. 서울 출퇴근이나 출장이 잦은 분들이 많이 찾는 이유입니다.'},
+  f6:{tag:'생활권',title:'3·4차 합쳐 4,050세대 생활권',text:'시티프라디움 3·4차와 인접 단지가 하나의 생활권을 이룹니다. 단지 상가와 불당동 학원가, 공원을 가까이 이용할 수 있습니다.'}
+};
+
+// ---- 상세 창 ----
+const modal=document.getElementById('modal'), $=id=>document.getElementById(id);
+let lastFocus=null;
+function openModal(key){
+  const d=DATA[key]; if(!d) return;
+  lastFocus=document.activeElement;
+  $('mMedia').innerHTML = d.poster ? `<div class="poster"><img src="${d.poster}" alt="${d.title} 매물 안내 이미지"></div>`
+                        : d.img ? `<div class="ph"><img src="${d.img}" alt="${d.title}"></div>` : '';
+  $('mTag').textContent=d.tag; $('mTitle').textContent=d.title; $('mText').textContent=d.text;
+  $('mSpec').innerHTML=(d.spec||[]).map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('');
+  $('mActs').style.display = key.startsWith('l') ? 'flex' : 'none';
+  modal.classList.add('show'); modal.scrollTop=0; document.body.style.overflow='hidden'; $('mClose').focus();
+}
+function closeModal(){modal.classList.remove('show');document.body.style.overflow='';lastFocus&&lastFocus.focus();}
+document.querySelectorAll('[data-open]').forEach(el=>el.addEventListener('click',()=>openModal(el.dataset.open)));
+$('mClose').onclick=closeModal;
+modal.addEventListener('click',e=>{if(e.target===modal)closeModal()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modal.classList.contains('show'))closeModal()});
+
+// ---- 슬라이드 화살표 ----
+document.querySelectorAll('[data-slider]').forEach(s=>{
+  const t=s.querySelector('.track'), prev=s.querySelector('[data-prev]'), next=s.querySelector('[data-next]');
+  const step=()=>{const c=t.children[0];return c.getBoundingClientRect().width+parseFloat(getComputedStyle(t).columnGap||20)};
+  prev.onclick=()=>t.scrollBy({left:-step(),behavior:'smooth'});
+  next.onclick=()=>t.scrollBy({left:step(),behavior:'smooth'});
+  const upd=()=>{prev.disabled=t.scrollLeft<4;next.disabled=t.scrollLeft+t.clientWidth>=t.scrollWidth-4};
+  t.addEventListener('scroll',upd,{passive:true}); addEventListener('resize',upd); upd();
+});
+
+// ---- 모바일 메뉴 ----
+const gnb=$('gnb'), mb=$('menuBtn');
+mb.onclick=()=>{const o=gnb.classList.toggle('open');mb.setAttribute('aria-expanded',o)};
+document.querySelectorAll('#nav a').forEach(a=>a.addEventListener('click',()=>{gnb.classList.remove('open');mb.setAttribute('aria-expanded',false)}));
+
+// ---- 아직 페이지가 없는 메뉴: '준비 중' 안내 ----
+const toast=document.createElement('div'); toast.className='toast'; toast.setAttribute('role','status'); document.body.appendChild(toast);
+let tt; document.querySelectorAll('[data-soon]').forEach(a=>a.addEventListener('click',e=>{
+  if(document.querySelector(a.getAttribute('href'))) return;   // 해당 섹션이 생기면 그대로 이동
+  e.preventDefault(); toast.textContent=`'${a.textContent}' 메뉴는 준비 중입니다.`; toast.classList.add('show');
+  clearTimeout(tt); tt=setTimeout(()=>toast.classList.remove('show'),2200);
+}));
+
+// ---- 스크롤 등장 효과 ----
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
